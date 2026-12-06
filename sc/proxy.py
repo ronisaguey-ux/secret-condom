@@ -138,6 +138,14 @@ class Handler(BaseHTTPRequestHandler):
 
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP_BY_HOP}
         headers["Authorization"] = "Bearer " + real
+        # The client addressed the proxy, so its Host header names 127.0.0.1:8088.
+        # Forwarding that untouched makes the destination serve the wrong vhost: a
+        # CloudFront-fronted API answers 401/403 before it ever looks at the key.
+        # Host must name the destination.
+        host_header = target.hostname or ""
+        if target.port and target.port not in (80, 443):
+            host_header = f"{host_header}:{target.port}"
+        headers["Host"] = host_header
 
         port = target.port or (443 if target.scheme == "https" else 80)
         if target.scheme == "https":
