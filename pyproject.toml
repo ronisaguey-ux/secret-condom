@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secret-condom"
+version = "1.0.0"
+description = "The local agent vault: an encrypted secret store and a loopback proxy that swaps dummy keys for real ones"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=41", "argon2-cffi>=23"]
+
+[project.scripts]
+sc = "sc.cli:main"
+
+[tool.setuptools]
+packages = ["sc"]
