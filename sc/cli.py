@@ -78,7 +78,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 def cmd_add(args: argparse.Namespace) -> int:
     secrets = vault.unlock()
-    service = _service_name(args.service)
+    service = args.service if args.service in vault.unlock() else _service_name(args.service)
     key = args.key
     if key == "-":
         key = sys.stdin.read().strip()
@@ -109,7 +109,9 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_generate(args: argparse.Namespace) -> int:
     secrets = vault.unlock()
-    service = _service_name(args.service)
+    # An exact name wins: the vault stores names like github_pat and deepseek_gideon,
+    # and normalising those would strip the part that tells them apart.
+    service = args.service if args.service in secrets else _service_name(args.service)
     if service not in secrets:
         print("no secret named %r in the vault (see `sc list`)" % service, file=sys.stderr)
         return 1
@@ -229,6 +231,55 @@ def cmd_passphrase(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_file(args: argparse.Namespace) -> int:
+    """Load a one-value file, or the NAME=value lines of a multi-value file."""
+    path = Path(args.path)
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        print("cannot read %s: %s" % (path, exc.strerror), file=sys.stderr)
+        return 1
+
+    values = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" in line:
+            name, _, value = line.partition("=")
+            name = name.strip().removeprefix("export ").strip()
+            value = value.strip().strip('"').strip("'")
+            if value:
+                values.append((name, value))
+        else:
+            values.append((None, line))
+
+    if not values:
+        print("nothing to import in %s" % path)
+        return 1
+
+    if args.service:
+        if len(values) > 1:
+            print("%s holds %d values; give it a map instead of --service" % (path, len(values)),
+                  file=sys.stderr)
+            return 1
+        planned = [(_service_name(args.service), values[0][1], values[0][0] or path.name)]
+    else:
+        planned = [(_service_name(name or path.stem), value, name or path.name)
+                   for name, value in values]
+
+    secrets = {} if args.dry_run else vault.unlock()
+    for service, value, original in planned:
+        if args.dry_run:
+            print("would add %-22s <- %s (%d chars)" % (service, original, len(value)))
+            continue
+        secrets[service] = value
+    if not args.dry_run:
+        vault.seal(secrets, vault.passphrase())
+        print("imported %d secret(s) from %s" % (len(planned), path))
+    return 0
+
+
 def cmd_mcp(args: argparse.Namespace) -> int:
     from . import mcp as mcp_server
 
@@ -286,6 +337,12 @@ def build_parser() -> argparse.ArgumentParser:
     pass_cmd = sub.add_parser("passphrase", help="store the passphrase in a 0600 file")
     pass_cmd.add_argument("value", nargs="?", default="-", help="the passphrase, or - for stdin")
     pass_cmd.set_defaults(func=cmd_passphrase)
+
+    file_cmd = sub.add_parser("import-file", help="load a .env file, one value or many")
+    file_cmd.add_argument("path")
+    file_cmd.add_argument("--service", help="treat the file as one value for this service")
+    file_cmd.add_argument("--dry-run", action="store_true", dest="dry_run")
+    file_cmd.set_defaults(func=cmd_import_file)
 
     mcp_cmd = sub.add_parser("mcp", help="stdio MCP server")
     mcp_cmd.set_defaults(func=cmd_mcp)
