@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Load the owner's credential files into the central vault.
+
+Reads ``scripts/owner_env_map.json`` — one entry per file, either a single value
+(``service``) or a set of ``NAME=value`` lines (``names``) — and writes them into
+``~/.secret-condom/vault.enc`` in one seal.
+
+Nothing is printed but service names, source file names and value lengths. Dry run is
+the default; ``--apply`` writes.
+
+Files that hold identity documents, card numbers or wallet passwords are not in the
+map on purpose. The vault is for service credentials a program can use, not for
+things that must stay in a human's head.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from sc import vault  # noqa: E402
+
+BASES = {
+    "home": Path("/home/roni-saguey"),
+    "workspace": Path("/home/roni/Roni_workspace"),
+}
+
+
+def read_values(path: Path) -> List[Tuple[str, str]]:
+    pairs: List[Tuple[str, str]] = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        candidate = line.split("=", 1)[0].strip().removeprefix("export ").strip()
+        if "=" in line and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", candidate):
+            name, _, value = line.partition("=")
+            name = candidate
+        else:
+            name, value = "", line
+        value = value.strip().strip('"').strip("'")
+        if value:
+            pairs.append((name, value))
+    return pairs
+
+
+def plan(entry_map: Dict[str, Dict[str, object]]) -> List[Tuple[str, str, Path, str]]:
+    planned: List[Tuple[str, str, Path, str]] = []
+    for group, entries in entry_map.items():
+        if group.startswith("_"):
+            continue
+        base = BASES[group]
+        for relative, spec in entries.items():
+            path = base / relative
+            if not path.exists():
+                print("missing %s (skipped)" % path, file=sys.stderr)
+                continue
+            pairs = read_values(path)
+            if "service" in spec:
+                if spec.get("join") and pairs:
+                    planned.append((str(spec["service"]),
+                                    "\n".join(value for _, value in pairs), path, relative))
+                    continue
+                if len(pairs) != 1:
+                    print("%s holds %d values but the map says one (skipped)" % (path, len(pairs)),
+                          file=sys.stderr)
+                    continue
+                planned.append((str(spec["service"]), pairs[0][1], path, relative))
+                continue
+            wanted: Dict[str, str] = {str(k): str(v) for k, v in (spec.get("names") or {}).items()}
+            for name, value in pairs:
+                if name in wanted:
+                    planned.append((wanted[name], value, path, "%s:%s" % (relative, name)))
+    return planned
+
+
+def main(argv: List[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--map", default=str(ROOT / "scripts" / "owner_env_map.json"))
+    parser.add_argument("--apply", action="store_true", help="write the vault (default is a dry run)")
+    args = parser.parse_args(argv)
+
+    entry_map = json.loads(Path(args.map).read_text())
+    planned = plan(entry_map)
+
+    merged: Dict[str, str] = {} if args.apply else {}
+    conflicts = 0
+    for service, value, path, source in planned:
+        if service in merged and merged[service] != value:
+            conflicts += 1
+            print("conflict: %s differs between %s and an earlier file" % (service, source),
+                  file=sys.stderr)
+        merged[service] = value
+
+    if not args.apply:
+        for service in sorted(merged):
+            source = next(src for name, _, _, src in planned if name == service)
+            print("would add %-26s <- %-40s (%d chars)" % (service, source, len(merged[service])))
+        print("%d service(s) planned, %d conflict(s); re-run with --apply" % (len(merged), conflicts))
+        return 0
+
+    secrets = vault.unlock()
+    duplicated = 0
+    for service, value in merged.items():
+        if service in secrets and secrets[service] != value:
+            duplicated += 1
+        secrets[service] = value
+    vault.seal(secrets, vault.passphrase())
+    print("vault now holds %d service(s); %d replaced, %d conflict(s) resolved"
+          % (len(secrets), duplicated, conflicts))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
