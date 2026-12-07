@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -27,9 +28,10 @@ sys.path.insert(0, str(ROOT))
 
 from sc import vault  # noqa: E402
 
+# Operator layout, overridable: nothing here assumes one machine's paths.
 BASES = {
-    "home": Path("/home/roni-saguey"),
-    "workspace": Path("/home/roni/Roni_workspace"),
+    "home": Path(os.environ.get("SC_HOME_DIR", Path.home())),
+    "workspace": Path(os.environ.get("SC_WORKSPACE_DIR", Path.home() / "Roni_workspace")),
 }
 
 
