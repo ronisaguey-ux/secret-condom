@@ -1,0 +1,279 @@
+{
+  "_comment": "One entry per credential file. `service` means the file holds a single value; `names` means it holds NAME=value lines and each is stored under the listed service. Files holding identity documents, card data or wallet passwords are deliberately absent: the vault is for service credentials, not for things that must never leave a human's head.",
+  "home": {
+    "2captcha_api_key.env": {
+      "service": "2captcha"
+    },
+    "acer_opencode.env": {
+      "service": "opencode_acer"
+    },
+    "admin_opencode.env": {
+      "service": "opencode_admin"
+    },
+    "aspire_ssh.env": {
+      "names": {
+        "LAB_SSH_HOST": "lab_ssh_host",
+        "LAB_SSH_USER": "lab_ssh_user",
+        "SSH_PRIVATE_KEY": "lab_ssh_private_key"
+      }
+    },
+    "basecamp_account.env": {
+      "names": {
+        "BASECAMP_EMAIL": "basecamp_email",
+        "BASECAMP_PASSWORD": "basecamp_password",
+        "BASECAMP_ACCOUNT_ID": "basecamp_account_id",
+        "BASECAMP_URL": "basecamp_url"
+      }
+    },
+    "bugcrowd_web.env": {
+      "names": {
+        "BUG_EMAIL": "bugcrowd_email",
+        "BUG_PASSWORD": "bugcrowd_password"
+      }
+    },
+    "dahl_api.env": {
+      "service": "dahl_api"
+    },
+    "dahl_fingerprint.env": {
+      "service": "dahl_fingerprint"
+    },
+    "data_bazzzar_api.env": {
+      "service": "data_bazaar"
+    },
+    "datalabpassword.env": {
+      "service": "datalab_password"
+    },
+    "datalabpw.env": {
+      "names": {
+        "DATALAB_PASSWORD": "datalab_password"
+      }
+    },
+    "encrypted.env": {
+      "names": {
+        "SSH_PRIVATE_KEY_ENC": "ssh_private_key_enc"
+      }
+    },
+    "felicity_deepseek_api.env": {
+      "service": "deepseek_felicity"
+    },
+    "felicity_opencode.env": {
+      "service": "opencode_felicity"
+    },
+    "frank_deepseek.env": {
+      "service": "deepseek_frank"
+    },
+    "frank_opencode.env": {
+      "service": "opencode_frank"
+    },
+    "gary_opencode.env": {
+      "service": "opencode_gary"
+    },
+    "george_deespeek_key.env": {
+      "service": "deepseek_george"
+    },
+    "george_opencode.env": {
+      "service": "opencode_george"
+    },
+    "gideon_deepseek_key.env": {
+      "service": "deepseek_gideon"
+    },
+    "gideon_opencode.env": {
+      "service": "opencode_gideon"
+    },
+    "gitlab_account.env": {
+      "names": {
+        "GITLAB_USER": "gitlab_user",
+        "GITLAB_EMAIL": "gitlab_email",
+        "GITLAB_PASSWORD": "gitlab_password"
+      }
+    },
+    "google_cloud_client_id.env": {
+      "service": "google_cloud_client_id"
+    },
+    "google_cloud_client_secret.env": {
+      "service": "google_cloud_client_secret"
+    },
+    "h1.env": {
+      "service": "hackerone_api"
+    },
+    "hackerone.env": {
+      "service": "hackerone_api"
+    },
+    "hackerone_api.env": {
+      "service": "hackerone_api"
+    },
+    "h1_support.env": {
+      "names": {
+        "H1_SUPPORT_EMAIL": "hackerone_support_email",
+        "H1_SUPPORT_PASSWORD": "hackerone_support_password"
+      }
+    },
+    "intigriti_api.env": {
+      "service": "intigriti_api"
+    },
+    "intigriti_pat.env": {
+      "names": {
+        "INTIGRITI_PAT": "intigriti_pat"
+      }
+    },
+    "intigriti_web.env": {
+      "names": {
+        "INTIGRITI_EMAIL": "intigriti_email",
+        "INTIGRITI_PASSWORD": "intigriti_password"
+      }
+    },
+    "jimmy_deepseek.env": {
+      "service": "deepseek_jimmy"
+    },
+    "jimmy_opencode.env": {
+      "service": "opencode_jimmy"
+    },
+    "kaggle.env": {
+      "service": "kaggle"
+    },
+    "mick_deepseek.env": {
+      "service": "deepseek_mick"
+    },
+    "MR krabs_deepseek.env": {
+      "service": "deepseek_mrkrabs"
+    },
+    "openbot_deepseek.env": {
+      "service": "deepseek_openbot"
+    },
+    "openrouter.env": {
+      "service": "openrouter"
+    },
+    "openrouter_key.env": {
+      "service": "openrouter"
+    },
+    "opera_web.env": {
+      "names": {
+        "OPERA_EMAIL": "opera_email",
+        "OPERA_PASSWORD": "opera_password"
+      }
+    },
+    "orcarouter.env": {
+      "service": "orcarouter"
+    },
+    "pat.env": {
+      "service": "github_pat"
+    },
+    "roz-deepseek.env": {
+      "service": "deepseek_roz"
+    },
+    "shengcun_pat.env": {
+      "service": "shengcun_pat"
+    },
+    "shrek_deepseek.env": {
+      "service": "deepseek_shrek"
+    },
+    "stitch_api.env": {
+      "service": "stitch"
+    },
+    "stripe_api.env": {
+      "service": "stripe_api"
+    },
+    "stripe_backup_code.env": {
+      "service": "stripe_backup_codes",
+      "join": true
+    },
+    "tokenharbor_key.env": {
+      "service": "tokenharbor"
+    },
+    "twillio_client_secret.env": {
+      "service": "twilio_client_secret"
+    },
+    "twillio_sid.env": {
+      "service": "twilio_account_sid"
+    },
+    "vast_api_key.env": {
+      "service": "vast"
+    },
+    "gary_deeepseek_key.env": {
+      "service": "deepseek_gary"
+    }
+  },
+  "workspace": {
+    "telebridge/bot.env": {
+      "names": {
+        "GIDEON_BOT_TOKEN": "telegram_gideon",
+        "TELEGRAM_BOT_TOKEN": "telegram_gideon"
+      }
+    },
+    "telebridge/bounty_bot.env": {
+      "names": {
+        "BOUNTY_BOT_TOKEN": "telegram_bounty",
+        "TELEGRAM_BOT_TOKEN": "telegram_bounty"
+      }
+    },
+    "telebridge/dave_bot.env": {
+      "names": {
+        "DAVE_BOT_TOKEN": "telegram_dave",
+        "TELEGRAM_BOT_TOKEN": "telegram_dave"
+      }
+    },
+    "telebridge/frank_bot.env": {
+      "names": {
+        "FRANK_BOT_TOKEN": "telegram_frank",
+        "TELEGRAM_BOT_TOKEN": "telegram_frank"
+      }
+    },
+    "telebridge/gary_bot.env": {
+      "names": {
+        "GARY_BOT_TOKEN": "telegram_gary",
+        "TELEGRAM_BOT_TOKEN": "telegram_gary"
+      }
+    },
+    "telebridge/mick_bot.env": {
+      "names": {
+        "MICK_BOT_TOKEN": "telegram_mick",
+        "TELEGRAM_BOT_TOKEN": "telegram_mick"
+      }
+    },
+    "telebridge/mrkrabs_bot.env": {
+      "names": {
+        "MRKRABS_BOT_TOKEN": "telegram_mrkrabs",
+        "TELEGRAM_BOT_TOKEN": "telegram_mrkrabs"
+      }
+    },
+    "telebridge/roz_bot.env": {
+      "names": {
+        "ROZ_BOT_TOKEN": "telegram_roz",
+        "TELEGRAM_BOT_TOKEN": "telegram_roz"
+      }
+    },
+    "telebridge/shrek_bot.env": {
+      "names": {
+        "SHREK_BOT_TOKEN": "telegram_shrek",
+        "TELEGRAM_BOT_TOKEN": "telegram_shrek"
+      }
+    },
+    "telebridge/antigravity_bot.env": {
+      "names": {
+        "TELEGRAM_BOT_TOKEN": "telegram_antigravity"
+      }
+    },
+    "frank_freelance_agent/.env": {
+      "names": {
+        "FREELANCER_TOKEN": "freelancer_token",
+        "TELEGRAM_BOT_TOKEN": "telegram_frank"
+      }
+    },
+    "jimmy_reddit_agent/bot.env": {
+      "names": {
+        "REDDIT_CLIENT_ID": "reddit_client_id",
+        "REDDIT_CLIENT_SECRET": "reddit_client_secret",
+        "REDDIT_USERNAME": "reddit_username",
+        "REDDIT_PASSWORD": "reddit_password"
+      }
+    },
+    "mick_rory_leadgen_agent/state/emailable.env": {
+      "service": "emailable"
+    },
+    "webchat_worker/harness/.env": {
+      "names": {
+        "GEMINI_COOKIES": "gemini_cookies"
+      }
+    }
+  }
+}

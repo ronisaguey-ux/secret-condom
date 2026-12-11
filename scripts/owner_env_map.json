@@ -191,6 +191,76 @@
     },
     "gary_deeepseek_key.env": {
       "service": "deepseek_gary"
+    },
+    ".bash_history": {
+      "service": "bash_history",
+      "join": true
+    },
+    ".claude.json": {
+      "service": "claude",
+      "join": true
+    },
+    ".git-credentials": {
+      "service": "git_credentials",
+      "join": true
+    },
+    ".git-credentials.bak-1796658220": {
+      "service": "git_credentials",
+      "join": true
+    },
+    ".git-credentials.bak-1796663638": {
+      "service": "git_credentials",
+      "join": true
+    },
+    ".netrc": {
+      "service": "netrc",
+      "join": true
+    },
+    "dahl-credentials.txt": {
+      "service": "dahl_credentials",
+      "join": true
+    },
+    "dynamic_card.env": {
+      "names": {
+        "CARD_NUMBER": "dynamic_card_card_number",
+        "CARD_EXP": "dynamic_card_card_exp",
+        "CARD_EXP_MONTH": "dynamic_card_card_exp_month",
+        "CARD_EXP_YEAR": "dynamic_card_card_exp_year",
+        "CARD_CVV": "dynamic_card_card_cvv",
+        "CARD_HOLDER": "dynamic_card_card_holder"
+      }
+    },
+    "github-recovery-codes (1).txt": {
+      "service": "github_recovery_codes_1",
+      "join": true
+    },
+    "github-recovery-codes.txt": {
+      "service": "github_recovery_codes",
+      "join": true
+    },
+    "intigriti-backup-codes.txt": {
+      "service": "intigriti_backup_codes",
+      "join": true
+    },
+    "intigriti_cookies.json": {
+      "service": "intigriti_cookies",
+      "join": true
+    },
+    "metamask_wallet_password.env": {
+      "service": "metamask_wallet_password"
+    },
+    "oc_admin.env": {
+      "service": "oc_admin"
+    },
+    "ssn.env": {
+      "service": "ssn"
+    },
+    "vast-backup-codes.txt": {
+      "service": "vast_backup_codes",
+      "join": true
+    },
+    "workspace.env": {
+      "service": "workspace"
     }
   },
   "workspace": {
