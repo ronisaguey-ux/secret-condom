@@ -53,6 +53,12 @@ def read_values(path: Path) -> List[Tuple[str, str]]:
     return pairs
 
 
+def _slug(text: str) -> str:
+    """A filesystem-safe, still-readable tag for a losing value's source."""
+    keep = [c if (c.isalnum() or c in "-_") else "-" for c in text]
+    return "".join(keep).strip("-")[:40] or "dup"
+
+
 def plan(entry_map: Dict[str, Dict[str, object]]) -> List[Tuple[str, str, Path, str]]:
     planned: List[Tuple[str, str, Path, str]] = []
     for group, entries in entry_map.items():
@@ -96,9 +102,17 @@ def main(argv: List[str] | None = None) -> int:
     conflicts = 0
     for service, value, path, source in planned:
         if service in merged and merged[service] != value:
+            # NEVER last-wins. On 2026-12-10 three files (h1.env, hackerone.env,
+            # hackerone_api.env) all mapped to service "hackerone_api"; the dead token was
+            # written last and the working one was lost. The first value keeps the name and
+            # every loser is preserved under "<service>__<source>" so nothing disappears.
             conflicts += 1
-            print("conflict: %s differs between %s and an earlier file" % (service, source),
+            loser = "%s__%s" % (service, _slug(source))
+            print("conflict: %s differs between %s and an earlier file; keeping the earlier "
+                  "value under its name and storing this one as %s" % (service, source, loser),
                   file=sys.stderr)
+            merged[loser] = value
+            continue
         merged[service] = value
 
     if not args.apply:
