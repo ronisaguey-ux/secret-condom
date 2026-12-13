@@ -91,7 +91,11 @@ def plan(entry_map: Dict[str, Dict[str, object]]) -> List[Tuple[str, str, Path, 
 
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--map", default=str(ROOT / "scripts" / "owner_env_map.json"))
+    parser.add_argument(
+        "--map",
+        default=os.environ.get("SC_OWNER_ENV_MAP", str(ROOT / "scripts" / "owner_env_map.json")),
+        help="path to a map of credential files to vault services",
+    )
     parser.add_argument("--apply", action="store_true", help="write the vault (default is a dry run)")
     args = parser.parse_args(argv)
 

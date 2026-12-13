@@ -109,7 +109,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_generate(args: argparse.Namespace) -> int:
     secrets = vault.unlock()
-    # An exact name wins: the vault stores names like github_pat and deepseek_gideon,
+    # An exact name wins: the vault stores names like github_pat and deepseek_example,
     # and normalising those would strip the part that tells them apart.
     service = args.service if args.service in secrets else _service_name(args.service)
     if service not in secrets:
