@@ -1,0 +1,20 @@
+{
+  "_comment": "Template for scripts/load_owner_env.py. One entry per credential file. A 'service' entry means the file holds a single value; a 'names' entry means the file holds NAME=value lines and each is stored under the listed service. Point the loader at a copy of this file with --map or SC_OWNER_ENV_MAP. Never commit a map that names a real file next to a real secret.",
+  "home": {
+    "github.env": {
+      "service": "github_pat"
+    },
+    "openai.env": {
+      "names": {
+        "OPENAI_API_KEY": "openai"
+      }
+    }
+  },
+  "workspace": {
+    "project/.env": {
+      "names": {
+        "DATABASE_URL": "project_database_url"
+      }
+    }
+  }
+}

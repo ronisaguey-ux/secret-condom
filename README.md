@@ -87,6 +87,19 @@ so an agent wired to this server cannot exfiltrate one even if it tries.
 {"mcpServers": {"secret-condom": {"command": "sc", "args": ["mcp"]}}}
 ```
 
+## Bulk import (optional)
+
+`scripts/load_owner_env.py` seals a directory of credential files into the vault in one
+pass. It reads a JSON map from `--map` (default `scripts/owner_env_map.json`);
+`scripts/owner_env_map.example.json` shows the format. Dry run is the default; `--apply`
+writes.
+
+| variable | default | meaning |
+| --- | --- | --- |
+| `SC_OWNER_ENV_MAP` | `scripts/owner_env_map.json` | map of credential files to vault services (override with `--map`) |
+| `SC_HOME_DIR` | `$HOME` | root the map's `home` entries are resolved against |
+| `SC_WORKSPACE_DIR` | `$HOME/Roni_workspace` | root the map's `workspace` entries are resolved against |
+
 ## Tests
 
 ```bash
