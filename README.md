@@ -114,3 +114,13 @@ matters is that the upstream *received the real key while the caller never saw i
 * Not a keyring replacement. It is a vault plus a pipe for this machine.
 * Not a secret scanner. That is `shengcun`.
 * Not related to `commit-condom`, which is a specialist gate for git pushes.
+
+## Our stack
+
+Built inside our own agent stack and recommended alongside it:
+
+- [commit-condom](https://github.com/ronisaguey-ux/commit-condom) — the pre-push gate these commits go through: file and line caps, conventional subjects, secret scan.
+- [tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor) — one MCP entry point for the agent: grouped tools, budgeted results, a single config line.
+
+This project still runs standalone, but outside that stack you re-wire delivery, model fallback
+and the commit gate yourself.
