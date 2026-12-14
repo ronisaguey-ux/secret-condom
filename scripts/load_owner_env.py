@@ -121,7 +121,7 @@ def main(argv: List[str] | None = None) -> int:
 
     if not args.apply:
         for service in sorted(merged):
-            source = next(src for name, _, _, src in planned if name == service)
+            source = next((src for name, _, _, src in planned if name == service), "<conflict copy>")
             print("would add %-26s <- %-40s (%d chars)" % (service, source, len(merged[service])))
         print("%d service(s) planned, %d conflict(s); re-run with --apply" % (len(merged), conflicts))
         return 0
