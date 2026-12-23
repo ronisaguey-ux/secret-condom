@@ -1,0 +1,320 @@
+{
+  "when": "2026-12-10T13:45:31-0500",
+  "deleted_plaintext_secrets": [
+    {
+      "file": "/home/roni-saguey/2captcha_api_key.env",
+      "vault_services": [
+        "2captcha"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/acer_opencode.env",
+      "vault_services": [
+        "opencode_acer"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/aspire_ssh.env",
+      "vault_services": [
+        "lab_ssh_host",
+        "lab_ssh_user",
+        "lab_ssh_private_key"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/basecamp_account.env",
+      "vault_services": [
+        "basecamp_email",
+        "basecamp_password",
+        "basecamp_account_id",
+        "basecamp_url"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/bugcrowd_web.env",
+      "vault_services": [
+        "bugcrowd_email",
+        "bugcrowd_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/dahl_api.env",
+      "vault_services": [
+        "dahl_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/dahl_fingerprint.env",
+      "vault_services": [
+        "dahl_fingerprint"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/data_bazzzar_api.env",
+      "vault_services": [
+        "data_bazaar"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/datalabpassword.env",
+      "vault_services": [
+        "datalab_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/datalabpw.env",
+      "vault_services": [
+        "datalab_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/encrypted.env",
+      "vault_services": [
+        "ssh_private_key_enc"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/felicity_deepseek_api.env",
+      "vault_services": [
+        "deepseek_felicity"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/felicity_opencode.env",
+      "vault_services": [
+        "opencode_felicity"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/frank_deepseek.env",
+      "vault_services": [
+        "deepseek_frank"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/frank_opencode.env",
+      "vault_services": [
+        "opencode_frank"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/gary_opencode.env",
+      "vault_services": [
+        "opencode_gary"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/george_deespeek_key.env",
+      "vault_services": [
+        "deepseek_george"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/george_opencode.env",
+      "vault_services": [
+        "opencode_george"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/gideon_deepseek_key.env",
+      "vault_services": [
+        "deepseek_gideon"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/gideon_opencode.env",
+      "vault_services": [
+        "opencode_gideon"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/gitlab_account.env",
+      "vault_services": [
+        "gitlab_user",
+        "gitlab_email",
+        "gitlab_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/google_cloud_client_id.env",
+      "vault_services": [
+        "google_cloud_client_id"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/google_cloud_client_secret.env",
+      "vault_services": [
+        "google_cloud_client_secret"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/h1.env",
+      "vault_services": [
+        "hackerone_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/hackerone.env",
+      "vault_services": [
+        "hackerone_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/hackerone_api.env",
+      "vault_services": [
+        "hackerone_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/h1_support.env",
+      "vault_services": [
+        "hackerone_support_email",
+        "hackerone_support_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/intigriti_api.env",
+      "vault_services": [
+        "intigriti_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/intigriti_pat.env",
+      "vault_services": [
+        "intigriti_pat"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/intigriti_web.env",
+      "vault_services": [
+        "intigriti_email",
+        "intigriti_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/jimmy_deepseek.env",
+      "vault_services": [
+        "deepseek_jimmy"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/jimmy_opencode.env",
+      "vault_services": [
+        "opencode_jimmy"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/kaggle.env",
+      "vault_services": [
+        "kaggle"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/mick_deepseek.env",
+      "vault_services": [
+        "deepseek_mick"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/MR krabs_deepseek.env",
+      "vault_services": [
+        "deepseek_mrkrabs"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/openbot_deepseek.env",
+      "vault_services": [
+        "deepseek_openbot"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/openrouter.env",
+      "vault_services": [
+        "openrouter"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/openrouter_key.env",
+      "vault_services": [
+        "openrouter"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/opera_web.env",
+      "vault_services": [
+        "opera_email",
+        "opera_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/orcarouter.env",
+      "vault_services": [
+        "orcarouter"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/pat.env",
+      "vault_services": [
+        "github_pat"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/roz-deepseek.env",
+      "vault_services": [
+        "deepseek_roz"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/shengcun_pat.env",
+      "vault_services": [
+        "shengcun_pat"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/shrek_deepseek.env",
+      "vault_services": [
+        "deepseek_shrek"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/stitch_api.env",
+      "vault_services": [
+        "stitch"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/stripe_api.env",
+      "vault_services": [
+        "stripe_api"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/stripe_backup_code.env",
+      "vault_services": [
+        "stripe_backup_codes"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/tokenharbor_key.env",
+      "vault_services": [
+        "tokenharbor"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/twillio_client_secret.env",
+      "vault_services": [
+        "twilio_client_secret"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/twillio_sid.env",
+      "vault_services": [
+        "twilio_account_sid"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/vast_api_key.env",
+      "vault_services": [
+        "vast"
+      ]
+    },
