@@ -318,3 +318,110 @@
         "vast"
       ]
     },
+    {
+      "file": "/home/roni-saguey/gary_deeepseek_key.env",
+      "vault_services": [
+        "deepseek_gary"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/.bash_history",
+      "vault_services": [
+        "bash_history"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/dahl-credentials.txt",
+      "vault_services": [
+        "dahl_credentials"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/dynamic_card.env",
+      "vault_services": [
+        "dynamic_card_card_number",
+        "dynamic_card_card_exp",
+        "dynamic_card_card_exp_month",
+        "dynamic_card_card_exp_year",
+        "dynamic_card_card_cvv",
+        "dynamic_card_card_holder"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/github-recovery-codes (1).txt",
+      "vault_services": [
+        "github_recovery_codes_1"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/github-recovery-codes.txt",
+      "vault_services": [
+        "github_recovery_codes"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/intigriti-backup-codes.txt",
+      "vault_services": [
+        "intigriti_backup_codes"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/intigriti_cookies.json",
+      "vault_services": [
+        "intigriti_cookies"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/metamask_wallet_password.env",
+      "vault_services": [
+        "metamask_wallet_password"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/oc_admin.env",
+      "vault_services": [
+        "oc_admin"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/ssn.env",
+      "vault_services": [
+        "ssn"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/vast-backup-codes.txt",
+      "vault_services": [
+        "vast_backup_codes"
+      ]
+    },
+    {
+      "file": "/home/roni-saguey/workspace.env",
+      "vault_services": [
+        "workspace"
+      ]
+    }
+  ],
+  "kept_in_place": [
+    [
+      ".claude.json",
+      "live tool reads it"
+    ],
+    [
+      ".git-credentials",
+      "live tool reads it"
+    ],
+    [
+      ".git-credentials.bak-1796658220",
+      "live tool reads it"
+    ],
+    [
+      ".git-credentials.bak-1796663638",
+      "live tool reads it"
+    ],
+    [
+      ".netrc",
+      "live tool reads it"
+    ]
+  ]
+}
